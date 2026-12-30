@@ -33,7 +33,7 @@ export async function handle(req, store, env, ip) {
   if (route === 'GET /api/login') return json(200, { loggedIn: loggedIn(req, env), enabled: enabled(env) });
   if (route === 'POST /api/logout') return json(200, { ok: true }, cookie('', 0, req));
   if (route === 'POST /api/login') {
-    if (!enabled(env)) return json(503, { error: 'Máy chủ chưa đặt ADMIN_PASSWORD (tối thiểu 12 ký tự).' });
+    if (!enabled(env)) return json(503, { error: env.ADMIN_PASSWORD ? 'ADMIN_PASSWORD trên máy chủ ngắn hơn 12 ký tự.' : 'Máy chủ chưa có khóa ADMIN_PASSWORD.' });
     if (tooMany(ip)) return json(429, { error: 'Sai quá 5 lần. Chờ 5 phút rồi thử lại.' });
     const b = await readJson(req);
     const userOk = same(b?.user ?? '', env.ADMIN_USER || 'admin'), passOk = same(b?.password ?? '', env.ADMIN_PASSWORD);
