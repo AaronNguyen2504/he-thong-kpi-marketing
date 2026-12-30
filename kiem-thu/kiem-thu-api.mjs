@@ -1,7 +1,7 @@
 // Kiểm thử đăng nhập và lưu số liệu: node kiem-thu/kiem-thu-api.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { handle } from '../api.mjs';
+import { handle } from '../may-chu/api.mjs';
 const data = JSON.parse(readFileSync(new URL('../public/mau.json', import.meta.url)));
 const env = { ADMIN_USER: 'admin', ADMIN_PASSWORD: 'mat-khau-kiem-thu' };
 let saved = null, n = 0;

@@ -49,14 +49,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 .lg button:hover{background:#f1f5fc}.lg button[aria-pressed=true]{border-color:var(--navy);background:#e8f0fb;font-weight:600}
 .lg i{width:14px;height:14px;border-radius:4px}
 .pg{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:14px}
-.fn{display:grid;gap:10px}.fn div{display:grid;grid-template-columns:130px minmax(0,1fr) 128px;gap:12px;align-items:center}
-.fn s{text-decoration:none;display:block;height:36px;border-radius:6px;background:var(--navy)}
-.fn div:last-child s{background:var(--red)}
+#kpiChart{min-width:540px}.fn{display:block;width:100%;max-width:520px;margin:auto}.fn text{text-anchor:middle;font-weight:700}
 h2.sec{font-size:22px;color:var(--navy);margin:0}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.dn circle{transition:none}}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.boxes.four{grid-template-columns:repeat(2,minmax(0,1fr))}.sync{margin-left:0}}
-@media(max-width:560px){.boxes{grid-template-columns:minmax(0,1fr)}.bar>div{flex:1 1 40%}.bar select{width:100%;min-width:0}.key{margin-left:0}.fn div{grid-template-columns:86px minmax(0,1fr) 92px;font-size:14px}}
+@media(max-width:560px){.boxes{grid-template-columns:minmax(0,1fr)}.bar>div{flex:1 1 40%}.bar select{width:100%;min-width:0}.key{margin-left:0}}
 /* thẻ KPI bấm được, danh sách mã, khu nạp tệp */
 button.box{font:inherit;color:inherit;text-align:left}
 button.box:hover{border-color:var(--navy)}button.box[aria-expanded=true]{outline:3px solid var(--navy);outline-offset:-1px}

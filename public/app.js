@@ -6,6 +6,7 @@ const REFRESH_MS = 5 * 60 * 1000, PAGE_SIZE = 10;
 const $ = id => document.getElementById(id);
 const esc = v => String(v).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const COLOR = { [KPI.GROUPS[0]]: '#11254a', [KPI.GROUPS[1]]: '#5b8def' };
+const FUNNEL = ['#11254a', '#8650a0', '#ec1c24', '#e98b2a'];
 const NAME = { mql: 'MQL', sql: 'SQL', first: 'KH có PO chính thức', repeat: 'KH mua lại ≤90 ngày' };
 const nf = d => new Intl.NumberFormat('vi-VN', { maximumFractionDigits: d }), n0 = nf(0), n1 = nf(1), n2 = nf(2);
 const show = (f, v) => (v === null || v === undefined ? '—' : f(v));
@@ -13,7 +14,7 @@ const vnd = v => show(x => n0.format(x), v), pct = v => show(x => n1.format(x * 
 const div = (a, b) => (b ? a / b : null);
 
 const D = { crm: null, lists: null, version: '', fin: null };                                   // số liệu đang dùng
-const S = { tab: 'fin', q: 0, m: 0, metric: 'mql', codes: '', src: '', find: '', sort: -1, page: 0, open: new Set(), loggedIn: false };   // trạng thái màn hình
+const S = { tab: 'kpi', q: 0, m: 0, metric: 'mql', codes: '', src: '', find: '', sort: -1, page: 0, open: new Set(), loggedIn: false };   // trạng thái màn hình
 
 /* ---------- kỳ đang xem ---------- */
 const year = () => D.crm?.export_date.slice(0, 4) || D.fin?.year || String(new Date().getFullYear());
@@ -58,11 +59,23 @@ function drawKpiChart() {
     return x.parts.map(([g, v]) => { y -= h(v); return rect(c - w / 2, y, w, h(v), COLOR[g]); }).join('') + text(c, y - 7, x.total, 13);
   });
 }
+/* Phễu bốn bậc: đáy của mỗi bậc rộng bằng đỉnh bậc sau; giữ bề rộng tối thiểu để bậc nhỏ vẫn đọc được. */
+function drawFunnel(v) {
+  const top = Math.max(1, ...v), w = [...v.map(x => 176 + 284 * x / top), 160], C = 240, H = 58, STEP = 86;
+  $('fn').innerHTML = v.map((x, i) => {
+    const y = i * STEP, a = w[i] / 2, b = Math.min(w[i + 1], w[i]) / 2;
+    return `<polygon points="${C - a},${y} ${C + a},${y} ${C + b},${y + H} ${C - b},${y + H}" fill="${FUNNEL[i]}"/>` +
+      `<text x="${C}" y="${y + 28}" font-size="24" fill="#fff">${n0.format(x)}</text><text x="${C}" y="${y + 47}" font-size="13.5" fill="#fff">${NAME[KPI.METRICS[i]]}</text>` +
+      (i ? `<text x="${C}" y="${y - 8}" font-size="16" fill="#d3262d">↓ ${pct(div(x, v[i - 1]))}</text>` : '');
+  }).join('');
+  $('fnTitle').textContent = `Phễu · ${periodName().replace('Cả năm', 'Năm')}`;
+  $('fn').setAttribute('aria-label', v.map((x, i) => `${NAME[KPI.METRICS[i]]} ${x}`).join(', '));
+}
 function drawKpi() {
   const yms = period(), v = KPI.METRICS.map(k => count(k, yms));
   $('kpiBoxes').innerHTML = KPI.METRICS.map((k, i) => `<button type="button" class="box" data-k="${k}" aria-expanded="${S.codes === k}" aria-controls="codes"><span>${NAME[k]}</span><strong>${n0.format(v[i])}</strong>` +
     `<small>${KPI.GROUPS.map(g => `${g} ${count(k, yms, g)}`).join(' · ')}</small></button>`).join('');
-  $('fn').innerHTML = KPI.METRICS.map((k, i) => `<div><span>${NAME[k]}</span><s style="width:${v[i] ? Math.max(2, Math.min(100, v[i] / (v[0] || v[i]) * 100)) : 0}%"></s><span>${v[i]}${i ? ` · ${pct(div(v[i], v[i - 1]))}` : ''}</span></div>`).join('');
+  drawFunnel(v);
   $('kpiKey').innerHTML = KPI.GROUPS.map(g => `<span><i style="background:${COLOR[g]}"></i>${g}</span>`).join('');
   $('metric').innerHTML = KPI.METRICS.map(k => `<button type="button" class="btn btn-sm" data-k="${k}" aria-pressed="${S.metric === k}">${NAME[k]}</button>`).join('');
   $('kh').innerHTML = `<tr><th>Tháng</th>${KPI.METRICS.map(k => `<th>${NAME[k]}</th>`).join('')}</tr>`;

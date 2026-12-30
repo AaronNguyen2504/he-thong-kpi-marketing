@@ -1,12 +1,13 @@
 #!/usr/bin/env node
-/* Máy chủ chạy trên máy cá nhân: node server.js, rồi mở http://127.0.0.1:8765/
+/* Máy chủ chạy trên máy cá nhân: npm start, rồi mở http://127.0.0.1:8765/
    Tài khoản nạp tệp đọc từ .env (xem .env.example). Số liệu đã lưu nằm trong data/luu.json. Cần Node.js 20.12 trở lên. */
 'use strict';
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path');
-try { process.loadEnvFile(path.join(__dirname, '.env')); } catch { console.log('Chưa có tệp .env: trang xem được nhưng chưa đăng nhập để nạp tệp được.'); }
+const ROOT = path.join(__dirname, '..');
+try { process.loadEnvFile(path.join(ROOT, '.env')); } catch { console.log('Chưa có tệp .env: trang xem được nhưng chưa đăng nhập để nạp tệp được.'); }
 
-const HOST = '127.0.0.1', PORT = Number(process.env.PORT || 8765), PUBLIC = path.join(__dirname, 'public');
-const FILE = path.join(__dirname, 'data', 'luu.json'), PREVIOUS = path.join(__dirname, 'data', 'luu-truoc.json');
+const HOST = '127.0.0.1', PORT = Number(process.env.PORT || 8765), PUBLIC = path.join(ROOT, 'public');
+const FILE = path.join(ROOT, 'data', 'luu.json'), PREVIOUS = path.join(ROOT, 'data', 'luu-truoc.json');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png' };
 
 const store = {

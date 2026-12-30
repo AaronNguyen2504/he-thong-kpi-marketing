@@ -6,8 +6,8 @@ Tạo 5 tệp CRM (.xlsx) cùng tên cột, tên sheet và định dạng như t
 CHI-PHI-MARKETING-GIA-LAP.xlsx để nhập lên Google Sheets (tab "C.1. MONTHLY BUDGET PLAN").
 Tên người, công ty, email, số điện thoại, mã khách, mã đơn đều là chuỗi bịa. Cùng --seed thì ra cùng dữ liệu.
 
-Cài:   pip install openpyxl
-Chạy:  python tao-du-lieu-gia-lap.py [--out du-lieu-gia-lap] [--seed 2026] [--year 2026] [--export-date 2026-12-29]
+Cài:   pip install -r requirements.txt
+Chạy:  python du-lieu-gia-lap/tao-du-lieu-gia-lap.py [--out du-lieu-gia-lap] [--seed 2026] [--year 2026] [--export-date 2026-12-29]
 """
 import argparse, datetime as dt, random, sys
 from pathlib import Path
@@ -176,7 +176,7 @@ def build_cost(out, year):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description='Sinh dữ liệu giả lập (5 tệp CRM + 1 tệp chi phí marketing).')
-    ap.add_argument('--out', default='du-lieu-gia-lap', help='thư mục ghi tệp')
+    ap.add_argument('--out', default=Path(__file__).parent, help='thư mục ghi tệp')
     ap.add_argument('--seed', type=int, default=2026, help='cùng seed ra cùng dữ liệu')
     ap.add_argument('--year', type=int, default=2026)
     ap.add_argument('--export-date', default='2026-12-29', help='ngày xuất giả lập, yyyy-mm-dd, phải nằm trong tháng 12')

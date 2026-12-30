@@ -1,6 +1,6 @@
 // API của trang: xem số liệu thì công khai, lưu số liệu thì phải đăng nhập. Dùng chung cho server.js (máy cá nhân) và Netlify.
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
-import KPI from './public/core.js';
+import KPI from '../public/core.js';
 
 const HOURS = 8, MAX_BODY = 4 * 1024 * 1024;
 const json = (status, body, headers = {}) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers } });
