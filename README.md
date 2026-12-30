@@ -2,6 +2,8 @@
 
 Trang báo cáo phễu Marketing (MQL, SQL, khách có PO, khách mua lại) và tài chính (doanh thu, thực chi, ROI, ROAS, CPA) theo tháng. Đây là sản phẩm của báo cáo thực tập, **toàn bộ số liệu trong kho mã này là dữ liệu giả lập**.
 
+Trang đang chạy: https://kpi-marketing-appro.netlify.app
+
 - Phễu và doanh thu tính từ năm tệp CRM (`.xlsx`), đọc ngay trong trình duyệt.
 - Chi phí đọc từ một Google Sheet, trang tự đọc lại mỗi 5 phút.
 - Ai cũng xem được; muốn nạp tệp CRM mới thì phải đăng nhập.
