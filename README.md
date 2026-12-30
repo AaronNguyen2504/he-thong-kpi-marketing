@@ -68,4 +68,7 @@ Mỗi thay đổi làm trên một nhánh riêng rồi mở pull request vào `m
 
 ## Tác giả
 
-[AaronNguyen2504](https://github.com/AaronNguyen2504), thực tập sinh Data Analyst.
+**Nguyễn Hữu An** ([AaronNguyen2504](https://github.com/AaronNguyen2504)), thực tập sinh Data Analyst tại AP PRO
+
+- Lớp: Đ23HT1, ngành Hệ thống thông tin quản lý
+- Trường: Đại học Lao động – Xã hội, Cơ sở II – TP. Hồ Chí Minh
