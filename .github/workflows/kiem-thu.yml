@@ -1,0 +1,24 @@
+# CI: chạy kiểm thử cho mỗi pull request vào main và mỗi lần main thay đổi.
+# CD: Netlify tự dựng bản xem trước cho pull request và đưa main lên trang chính (xem netlify.toml).
+name: Kiểm thử
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  kiem-thu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: npm test

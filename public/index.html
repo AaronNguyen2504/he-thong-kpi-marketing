@@ -38,11 +38,13 @@
       <div class="list"><table class="ot"><thead id="codesHead"></thead><tbody id="codesBody"></tbody></table></div>
       <div class="card-footer text-secondary" id="codesNote" aria-live="polite"></div>
     </div>
-    <div class="card mt-3"><div class="card-header"><h2 class="card-title">Phễu chuyển đổi</h2></div><div class="card-body fn" id="fn"></div>
-      <div class="card-footer text-secondary">Mỗi chỉ số tính theo ngày của chính nó, nên tỷ lệ giữa hai bậc là tỷ lệ thô, không phải theo dõi cùng một nhóm khách.</div></div>
-    <div class="card mt-3"><div class="card-header"><h2 class="card-title">Số lượng theo tháng, chia theo nguồn</h2><div class="key" id="kpiKey"></div></div>
-      <div class="card-body"><div class="tabs" id="metric" role="group" aria-label="Chọn chỉ số"></div></div>
-      <div class="card-body wrap"><svg class="chart" id="kpiChart" role="group" aria-label="Biểu đồ cột theo tháng"></svg></div></div>
+    <div class="two">
+      <div class="card"><div class="card-header"><h2 class="card-title" id="fnTitle"></h2></div><div class="card-body"><svg class="fn" id="fn" viewBox="8 0 464 316" role="img"></svg></div>
+        <div class="card-footer text-secondary">Mỗi chỉ số tính theo ngày của chính nó, nên tỷ lệ giữa hai bậc là tỷ lệ thô, không phải theo dõi cùng một nhóm khách.</div></div>
+      <div class="card"><div class="card-header"><h2 class="card-title">Số lượng theo tháng, chia theo nguồn</h2><div class="key" id="kpiKey"></div></div>
+        <div class="card-body py-2"><div class="tabs" id="metric" role="group" aria-label="Chọn chỉ số"></div></div>
+        <div class="card-body wrap"><svg class="chart" id="kpiChart" role="group" aria-label="Biểu đồ cột theo tháng"></svg></div></div>
+    </div>
     <div class="card mt-3"><div class="card-header"><h2 class="card-title">Chi tiết theo tháng</h2></div>
       <div class="wrap"><table class="kt"><thead id="kh"></thead><tbody id="kt"></tbody></table></div></div>
     <div class="card mt-3"><div class="card-header"><h2 class="card-title">Định nghĩa</h2></div><div class="card-body"><dl class="defs">

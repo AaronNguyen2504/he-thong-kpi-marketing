@@ -1,9 +1,12 @@
+# Kiểm thử không đạt thì Netlify dừng, trang đang chạy giữ nguyên bản cũ.
 [build]
+  command = "npm test"
   publish = "public"
   functions = "netlify/functions"
 
 [build.environment]
   NODE_VERSION = "22"
+  PYTHON_VERSION = "3.13"
 
 [[headers]]
   for = "/*"

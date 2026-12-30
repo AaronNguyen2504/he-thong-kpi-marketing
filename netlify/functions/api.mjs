@@ -1,6 +1,6 @@
 // Bản chạy trên Netlify: cùng API với server.js, số liệu lưu trong Netlify Blobs.
 import { getStore } from '@netlify/blobs';
-import { handle } from '../../api.mjs';
+import { handle } from '../../may-chu/api.mjs';
 
 const store = () => {
   const blobs = getStore({ name: 'kpi', consistency: 'strong' });
