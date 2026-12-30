@@ -1,0 +1,12 @@
+{
+  "name": "he-thong-kpi-marketing",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Dashboard phễu và tài chính marketing, dữ liệu giả lập",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node kiem-thu/kiem-thu.mjs && node kiem-thu/kiem-thu-api.mjs"
+  },
+  "engines": { "node": ">=22.12" },
+  "dependencies": { "@netlify/blobs": "11.1.15" }
+}

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Báo cáo KPI Marketing · AP PRO</title>
+<meta name="description" content="Dashboard phễu và tài chính marketing. Toàn bộ số liệu là dữ liệu giả lập.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://docs.google.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.5/dist/css/tabler.min.css" integrity="sha384-BY4EnLpEeqBnDZno/u4SjmwHqbv1/U9as69Q0Jk/zeaDJ8iV10NK7FP+6fFEGW4i" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="container-xl">
+  <img src="logo.png" alt="AP PRO" width="97" height="52"><h1>Báo cáo KPI Marketing</h1>
+  <div class="sync"><span id="last" role="status">Đang đọc số liệu…</span><span id="next"></span>
+  <button class="btn btn-sm" id="now" type="button">Cập nhật ngay</button></div>
+</div></header>
+<div class="note"><div class="container-xl">Số liệu trên trang là dữ liệu giả lập, không phải số liệu kinh doanh của công ty.</div></div>
+<main class="container-xl">
+  <div class="alert alert-warning mt-3 msg" id="error" role="alert"></div>
+  <div class="bar">
+    <div class="seg" role="tablist" aria-label="Mục báo cáo">
+      <button id="t-kpi" role="tab" aria-controls="kpi" type="button">KPI Marketing</button>
+      <button id="t-fin" role="tab" aria-controls="fin" type="button">Tài chính</button>
+      <button id="t-adm" role="tab" aria-controls="adm" type="button">Nạp số liệu</button>
+    </div>
+    <div class="flt"><label for="q">Quý</label><select class="form-select" id="q"></select></div>
+    <div class="flt"><label for="m">Tháng</label><select class="form-select" id="m"></select></div>
+    <button class="btn flt" id="clear" type="button">Bỏ lọc</button>
+  </div>
+
+  <section id="kpi" role="tabpanel" aria-labelledby="t-kpi" hidden>
+    <div class="boxes four" id="kpiBoxes"></div>
+    <div class="card mt-3" id="codes" hidden>
+      <div class="card-header"><h2 class="card-title" id="codesTitle"></h2><input class="form-control ms-auto narrow" id="codesFind" type="search" placeholder="Tìm theo mã" aria-label="Tìm theo mã" autocomplete="off"></div>
+      <div class="list"><table class="ot"><thead id="codesHead"></thead><tbody id="codesBody"></tbody></table></div>
+      <div class="card-footer text-secondary" id="codesNote" aria-live="polite"></div>
+    </div>
+    <div class="card mt-3"><div class="card-header"><h2 class="card-title">Phễu chuyển đổi</h2></div><div class="card-body fn" id="fn"></div>
+      <div class="card-footer text-secondary">Mỗi chỉ số tính theo ngày của chính nó, nên tỷ lệ giữa hai bậc là tỷ lệ thô, không phải theo dõi cùng một nhóm khách.</div></div>
+    <div class="card mt-3"><div class="card-header"><h2 class="card-title">Số lượng theo tháng, chia theo nguồn</h2><div class="key" id="kpiKey"></div></div>
+      <div class="card-body"><div class="tabs" id="metric" role="group" aria-label="Chọn chỉ số"></div></div>
+      <div class="card-body wrap"><svg class="chart" id="kpiChart" role="group" aria-label="Biểu đồ cột theo tháng"></svg></div></div>
+    <div class="card mt-3"><div class="card-header"><h2 class="card-title">Chi tiết theo tháng</h2></div>
+      <div class="wrap"><table class="kt"><thead id="kh"></thead><tbody id="kt"></tbody></table></div></div>
+    <div class="card mt-3"><div class="card-header"><h2 class="card-title">Định nghĩa</h2></div><div class="card-body"><dl class="defs">
+      <div><dt>MQL</dt><dd>Lead thuộc hai nhóm nguồn, tạo trong kỳ.</dd></div>
+      <div><dt>SQL</dt><dd>Cơ hội tạo trong kỳ, có Lead gốc là MQL.</dd></div>
+      <div><dt>KH có PO chính thức</dt><dd>Khách có đơn PO đầu tiên trong kỳ, tính một lần. PO là đơn "Đề nghị ghi" hoặc "Đã ghi".</dd></div>
+      <div><dt>KH mua lại ≤90 ngày</dt><dd>Khách có thêm đơn PO sau đơn đầu 1 đến 90 ngày, tính vào tháng của đơn mua lại.</dd></div>
+      <div><dt>Nhóm nguồn</dt><dd>Social gồm Marketing, Facebook, Zalo. Sự kiện/Workshop gồm các nguồn sự kiện, hội thảo, workshop.</dd></div>
+      <div><dt>Nguồn dữ liệu</dt><dd id="src"></dd></div></dl></div></div>
+  </section>
+
+  <section id="fin" role="tabpanel" aria-labelledby="t-fin" hidden>
+    <div class="boxes" id="finBoxes"></div>
+    <div class="card mt-3">
+      <div class="card-header"><h2 class="card-title">Doanh số và chi phí theo tháng</h2>
+        <div class="key"><span><i style="background:var(--navy)"></i>Doanh số</span><span><i style="background:var(--red)"></i>Chi phí</span><span><em>%</em> chi phí / doanh số</span></div></div>
+      <div class="card-body wrap"><svg class="chart" id="finChart" role="group" aria-label="Biểu đồ cột doanh số và chi phí theo tháng"></svg></div>
+      <div class="card-footer text-secondary">Bấm vào một tháng để lọc cả trang theo tháng đó, bấm lần nữa để bỏ lọc.</div>
+    </div>
+    <div class="two">
+      <div class="card"><div class="card-header"><h2 class="card-title">Tỷ trọng doanh thu theo nguồn</h2></div>
+        <div class="card-body dn"><svg viewBox="0 0 200 200" id="dn" role="img" aria-label="Biểu đồ tròn tỷ trọng doanh thu theo nguồn"></svg><div class="lg" id="lg"></div></div>
+        <div class="card-footer text-secondary">Bấm vào một nguồn để lọc danh sách bên cạnh, bấm lần nữa để bỏ lọc.</div>
+      </div>
+      <div class="card"><div class="card-header"><h2 class="card-title">Danh sách khách hàng và đơn hàng</h2><span class="ms-auto text-secondary" id="oscope" aria-live="polite"></span></div>
+        <div class="card-body pb-2"><label class="form-label" for="find">Tìm mã đơn hoặc mã khách</label><input class="form-control" id="find" type="search" placeholder="Ví dụ: DH00012 hoặc KH0003" autocomplete="off"></div>
+        <table class="ot"><thead><tr><th>Mã đơn</th><th>Mã khách</th><th><button id="sort" type="button"></button></th></tr></thead><tbody id="ot"></tbody></table>
+        <div class="card-footer pg mt-auto"><button class="btn btn-sm" id="prev" type="button">Trước</button><span id="pg" aria-live="polite"></span><button class="btn btn-sm" id="nxt" type="button">Sau</button></div>
+      </div>
+    </div>
+    <div class="card mt-3"><div class="card-header"><h2 class="card-title">Doanh thu và chi phí</h2><button class="btn btn-sm ms-auto" id="all" type="button"></button></div>
+      <div class="wrap"><table class="ft"><thead><tr><th>Tháng</th><th>Doanh thu (đ)</th><th>Tổng thực chi (đ)</th><th>ROI</th><th>ROAS</th><th>CPA (đ)</th></tr></thead><tbody id="ft"></tbody></table></div>
+      <div class="card-footer text-secondary">ROI = (doanh thu − thực chi) / thực chi. ROAS = doanh thu Social / thực chi hạng mục Quảng cáo. CPA = thực chi / số KH có PO chính thức trong cùng kỳ. Dấu — là chưa đủ số liệu để tính.</div>
+    </div>
+  </section>
+
+  <section id="adm" role="tabpanel" aria-labelledby="t-adm" hidden>
+    <form class="card narrow" id="login"><div class="card-header"><h2 class="card-title">Đăng nhập để nạp tệp</h2></div><div class="card-body">
+      <p class="text-secondary">Xem báo cáo không cần đăng nhập. Chỉ người phụ trách số liệu mới cần tài khoản.</p>
+      <label class="form-label" for="user">Tên đăng nhập</label><input class="form-control mb-3" id="user" autocomplete="username" required>
+      <label class="form-label" for="password">Mật khẩu</label><input class="form-control mb-3" id="password" type="password" autocomplete="current-password" required>
+      <button class="btn btn-primary" type="submit">Đăng nhập</button></div></form>
+    <div class="card" id="upload" hidden><div class="card-header"><h2 class="card-title">Nạp năm tệp CRM</h2><button class="btn btn-sm ms-auto" id="logout" type="button">Đăng xuất</button></div><div class="card-body">
+      <p>Chọn đủ năm tệp xuất từ CRM trong cùng một ngày, giữ nguyên tên tệp. Tệp được đọc ngay trong trình duyệt; máy chủ chỉ nhận số tổng hợp và danh sách mã, không nhận tên, điện thoại hay email. Mã đơn, mã khách và doanh thu sẽ hiện công khai trên trang này, vì vậy chỉ nạp dữ liệu giả lập.</p>
+      <form id="files" class="files"></form>
+      <button class="btn btn-primary mt-3" id="read" type="button">Đọc và xem trước</button></div>
+      <div id="preview" hidden><div class="wrap"><table class="kt"><thead><tr><th>Chỉ số</th><th>Bản mới</th><th>Bản đang dùng</th><th>Chênh lệch</th></tr></thead><tbody id="pt"></tbody></table></div>
+        <div class="card-body"><div class="alert msg" id="guard"></div><ul id="diag" class="text-secondary"></ul>
+        <button class="btn btn-primary" id="save" type="button">Lưu lên trang</button> <button class="btn" id="cancel" type="button">Hủy</button></div></div></div>
+    <div class="alert alert-info mt-3 msg" id="admMsg" role="status"></div>
+  </section>
+  <footer>Chi phí đọc từ Google Sheet và tự cập nhật mỗi 5 phút. Phễu và doanh thu tính từ năm tệp CRM, chỉ đổi khi nạp tệp mới.</footer>
+</main>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
